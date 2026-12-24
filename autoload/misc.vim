@@ -32,7 +32,7 @@ function misc#Grep(...)
   return output
 endfunction
 
-function misc#Preview(...)
+function misc#Grip(...)
   let file = ""
   if a:0 == 1
     let file = a:1

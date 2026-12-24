@@ -2,7 +2,8 @@ function statusline#Line(winid) abort
   let statusline   = ' '                            " left padding
   let statusline ..= statusline#Background(a:winid) " set status line background color
   let statusline ..= '%{%statusline#BufferNr()%} '  " buffer number
-  let statusline ..= '%{statusline#Filename()}  '   " filepath
+  let statusline ..= '%{statusline#Filename()} '    " filepath
+  let statusline ..= '%{%statusline#Arglist()%} '   " argument list
   let statusline ..= '%{statusline#NopluginFlag()}' " noplugin flag
   let statusline ..= '%H%W%R%M'                     " help,preview,read-only, and modified flags
   let statusline ..= '%= '                          " right align
@@ -26,6 +27,11 @@ endfunction
 " hide buffer number if buffer sets nobuflisted
 function statusline#BufferNr()
   return &buflisted ? ' [%n] ' : ''
+endfunction
+
+" correct spacing when argument list is displayed
+function statusline#Arglist()
+  return argc() > 1 ? '%a ' : ''
 endfunction
 
 " noplugin flag if running with --noplugin set

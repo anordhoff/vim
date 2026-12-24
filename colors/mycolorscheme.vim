@@ -12,7 +12,7 @@ let g:colors_name = 'mycolorscheme'
 " variable types
 " --------------------------------------
 hi Normal                        cterm=none        ctermfg=7        ctermbg=none
-hi Comment                       cterm=none        ctermfg=8        ctermbg=none
+hi Comment                       cterm=italic      ctermfg=8        ctermbg=none
 
 hi Constant                      cterm=none        ctermfg=7        ctermbg=none
 hi String                        cterm=none        ctermfg=4        ctermbg=none
@@ -53,7 +53,7 @@ hi! link Debug                   Special
 " --------------------------------------
 " editor settings
 " --------------------------------------
-hi Cursor                        cterm=reverse     ctermfg=8        ctermbg=none
+" hi Cursor                        cterm=reverse     ctermfg=8        ctermbg=none
 hi! link TermCursor              Cursor
 hi CursorLine                    cterm=none        ctermfg=none     ctermbg=16
 hi! link CursorLineNr            LineNr
@@ -98,11 +98,7 @@ hi StatusLineNC                  cterm=none        ctermfg=7        ctermbg=none
 hi! link StatusLineTerm          Statusline
 hi! link StatusLineTermNC        StatusLineNC
 hi StatusLineInactive            cterm=none        ctermfg=7        ctermbg=18
-if exists('$TMUX')
-  hi StatusLineActive            cterm=none        ctermfg=7        ctermbg=22
-else
-  hi StatusLineActive            cterm=none        ctermfg=7        ctermbg=21
-endif
+hi StatusLineActive              cterm=none        ctermfg=7        ctermbg=22
 
 " --------------------------------------
 " file navigation / searching
@@ -143,7 +139,7 @@ hi Ignore                        cterm=none        ctermfg=3        ctermbg=none
 hi Error                         cterm=none        ctermfg=1        ctermbg=none
 hi! link ErrorMsg                Error
 hi WarningMsg                    cterm=none        ctermfg=3        ctermbg=none
-hi Todo                          cterm=none        ctermfg=8        ctermbg=none
+hi Todo                          cterm=italic      ctermfg=8        ctermbg=none
 
 " --------------------------------------
 " diff
@@ -231,6 +227,11 @@ hi shDerefSimple                 cterm=none        ctermfg=2        ctermbg=none
 " terraform
 " --------------------------------------
 hi hclStringInterp               cterm=none        ctermfg=2        ctermbg=none
+
+" --------------------------------------
+" tmux
+" --------------------------------------
+hi tmuxFormatString              cterm=none        ctermfg=2        ctermbg=none
 
 " --------------------------------------
 " vimscript

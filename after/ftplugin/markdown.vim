@@ -1,7 +1,7 @@
 setlocal wrap
 setlocal showbreak=NONE
-setlocal formatoptions+=ro
-setlocal formatoptions-=t
+setlocal formatoptions+=r
+setlocal formatoptions-=tc
 
 " automatically continue lists when creating a newline
 setlocal comments-=fb:- comments+=b:-

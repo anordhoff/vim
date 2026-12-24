@@ -1,16 +1,16 @@
 " fuzzy-file-picker
 function fuzzy#Find(arg, _)
   if empty(g:filescache)
-    if isdirectory('.git')
-      let g:filescache = systemlist('git ls-files')
-      for pat in split(&wildignore, ',')
-        call filter(g:filescache, {_, f -> ('/' .. f) !~# glob2regpat(pat)})
-      endfor
-    else
+    " if isdirectory('.git')
+    "   let g:filescache = systemlist('git ls-files')
+    "   for pat in split(&wildignore, ',')
+    "     call filter(g:filescache, {_, f -> ('/' .. f) !~# glob2regpat(pat)})
+    "   endfor
+    " else
       let g:filescache = globpath('.', '**', 0, 1)
       call filter(g:filescache, '!isdirectory(v:val)')
       call map(g:filescache, "fnamemodify(v:val, ':.')")
-    endif
+    " endif
   endif
   return a:arg == '' ? g:filescache : matchfuzzy(g:filescache, a:arg)
 endfunction

@@ -2,7 +2,8 @@
 " settings
 " --------------------------------------
 
-" TODO: replace notebook keymaps with commands
+" TODO: in Go, gq to format comments leaves trailing whitespace
+" TODO: in Go, commenting out a large section of code with empty lines leaves gaps in the // where the empty lines are
 
 set notermguicolors     " disable 24-bit colors
 set t_Co=16             " use the 16 color palette
@@ -18,7 +19,7 @@ set autoread            " automatically read file changes
 set noshowmode          " hide the mode from the bottom row
 set laststatus=2        " always show a statusline
 set textwidth=120       " wrap lines at 120 characters
-set formatoptions=jwcql " don't auto-wrap text; format comments with gq
+set fo=jwcrql           " don't auto-wrap text; format comments with gq
 set scrolloff=2         " keep a minimum of 2 lines above and below the cursor
 set sidescrolloff=8     " keep a minimum of 8 columns before & after the cursor
 set smoothscroll        " scrolling works with screen lines
@@ -191,6 +192,7 @@ xnoremap <expr> # misc#Search(0)
 nnoremap <silent> <c-l> <cmd>nohlsearch<cr>
 
 " file and buffer navigation
+nnoremap <leader>e :e<space>
 nnoremap <leader>f :fin **/*
 nnoremap <leader>s :sf **/*
 nnoremap <leader>v :vert sf **/*
@@ -216,9 +218,6 @@ nnoremap gd <c-]>
 " trigger tag/omni completion using <tab>
 inoremap <expr> <tab> completion#TabComplete(0)
 inoremap <expr> <s-tab> completion#TabComplete(1)
-
-" maximize the current window in a new tab
-nnoremap <silent> <leader>z <cmd>tabnew %<cr><c-o>
 
 " get change from local or remote buffer when using mergetool
 nnoremap gh <cmd>call misc#DiffGet(2)<cr>
@@ -253,18 +252,15 @@ inoremap <rightmouse> <nop>
 command -nargs=+ -complete=file_in_path -bar Grep  cgetexpr misc#Grep(<f-args>)
 command -nargs=+ -complete=file_in_path -bar LGrep lgetexpr misc#Grep(<f-args>)
 
-" default :grep and :lgrep to Grep and LGrep
-cnoreabbrev <expr> grep  (getcmdtype() ==# ':' && getcmdline() ==# 'grep')  ? 'Grep'  : 'grep'
-cnoreabbrev <expr> lgrep (getcmdtype() ==# ':' && getcmdline() ==# 'lgrep') ? 'LGrep' : 'lgrep'
-
 " clear the specified register
+" TODO: is there any reason to keep this?
 command -nargs=1 Clear call misc#Clear(<q-args>)
 
 " get the name of the highlight group under the cursor
 command Inspect echo map(synstack(line('.'), col('.')), 'synIDattr(v:val, "name")')
 
 " open a markdown file in the browser
-command -nargs=? -complete=file Preview call misc#Preview(<f-args>)
+command -nargs=? -complete=file Grip call misc#Grip(<f-args>)
 
 " custom Browse command to enable :GBrowse (https://github.com/tpope/vim-fugitive/issues/2354)
 command -nargs=1 Browse call misc#Browse(<q-args>)
@@ -311,12 +307,13 @@ let g:projectsdir = '~/notebook/projects/'
 let g:todofile = '~/notebook/todo.md'
 
 " toggle the notebook
+" TODO: replace notebook keymaps with commands
 nnoremap <silent> <m-n> <cmd>call notebook#Project(g:projectsdir)<cr>
 nnoremap <silent> <m-t> <cmd>call notebook#Todo(g:todofile)<cr>
 
 " prevent notebook pages from being added to the buffer list
 augroup notebook
-  autocmd BufNewFile,BufRead ~/notebook/**,~/notebook/** setlocal nobuflisted
+  autocmd BufNewFile,BufRead ~/notebook/** setlocal nobuflisted
 augroup END
 
 
@@ -325,7 +322,7 @@ augroup END
 " --------------------------------------
 
 " use ctrl-o as the special key in terminal windows
-set termwinkey=<c-o>
+" set termwinkey=<c-o>
 
 " toggle the terminal window
 nnoremap <silent> <m-s> <cmd>call term#Toggle(0)<cr>
